@@ -13,13 +13,17 @@ Prometheus scrapes the backend metrics over service DNS. Grafana reads Prometheu
 
 Open [GitHub Actions](https://github.com/ThakurAbhishek-webdev/SSED-ESE-Set-B/actions). Enable workflows on the fork if prompted. Choose **Build, deploy and verify Food Ordering → Run workflow → master**.
 
-The workflow builds both multi-stage images, pushes commit-tagged images to GitHub Container Registry, starts a temporary Kind cluster, loads the exact same images, deploys MySQL and application/monitoring manifests, verifies API retrieval/order persistence/metrics, generates controlled slow traffic and captures real screenshots and API output. Download the **food-ordering-evidence** artifact from the completed run. A green run and actual output are required as evidence; configurations alone are not proof.
+The workflow builds both multi-stage images, attempts to publish commit-tagged images to GitHub Container Registry (registry failures are recorded independently), starts a temporary Kind cluster, loads the exact same images, deploys MySQL and application/monitoring manifests, verifies API retrieval/order persistence/metrics, generates controlled slow traffic and captures real screenshots and API output. Download the **food-ordering-evidence** artifact from the completed run. A green run and actual output are required as evidence; configurations alone are not proof.
 
 Images (tag = workflow commit SHA):
-- `ghcr.io/thakurabhishek-webdev/ssed-ese-set-b/food-backend:<SHA>`
-- `ghcr.io/thakurabhishek-webdev/ssed-ese-set-b/food-frontend:<SHA>`
+- `ghcr.io/thakurabhishek-webdev/ssed-ese-set-b-backend:<SHA>`
+- `ghcr.io/thakurabhishek-webdev/ssed-ese-set-b-frontend:<SHA>`
 
-See [GitHub packages](https://github.com/ThakurAbhishek-webdev?tab=packages) after a successful push. GHCR packages may be private by default; grant the examiner access or make the packages public if authorized. CI loads the pushed image tags into Kind to avoid anonymous registry pull restrictions.
+See [GitHub packages](https://github.com/ThakurAbhishek-webdev?tab=packages) after a successful push. GHCR packages may be private by default; grant the examiner access or make the packages public if authorized. CI loads the built image tags into Kind to avoid anonymous registry pull restrictions.
+
+## Windows one-click local setup
+
+Start Docker Desktop and wait for the Linux engine to run. Extract the ZIP completely, then double-click `START-WINDOWS.cmd`. The launcher builds images, sets up Kind, applies manifests, waits for Pod readiness and verifies API health, the metrics histogram, and the Prometheus target. It prints the actual URLs and Grafana credentials and opens the frontend. Keep its PowerShell window open while using the app. Backend defaults to port 18080 because port 8080 may already be occupied. Other occupied ports will be skipped automatically. The first run needs internet and can take several minutes.
 
 ## Manual local setup (Linux/WSL with Docker, kubectl, Kind or Minikube)
 
