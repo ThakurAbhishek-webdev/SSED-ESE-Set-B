@@ -89,7 +89,7 @@ Actuator + Micrometer Prometheus registry are included in the backend pom. The b
 | 5xx rate | `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` | Errors per second, not error percentage. Dashboard adds `or vector(0)` to show zero when no errors exist. |
 | Backend scrape availability | `up{job="food-ordering-spring"}` | 1 when Prometheus can scrape the backend. No kube-state-metrics installed; this is a documented substitute, not a true Pod readiness metric. |
 
-Dashboard JSON export is `grafana/dashboard.json`; Grafana datasource and alert rules are provisioned from YAML. Alert **Food API p95 latency above 1 second** evaluates every 15 seconds, waits 2 minutes and requires request rate above 0.1 req/s to avoid idle false alerts. No external notification is configured.
+Dashboard JSON export is `grafana/dashboard.json`; Grafana datasource and alert rules are provisioned from YAML. Alert **Food API p95 latency above 1 second** evaluates every 30 seconds, waits 2 minutes and requires request rate above 0.1 req/s to avoid idle false alerts. No external notification is configured.
 
 Run automated evidence capture on a local test cluster (close any existing forwards on these ports first):
 
