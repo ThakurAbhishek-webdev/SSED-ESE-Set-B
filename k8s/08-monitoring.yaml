@@ -35,7 +35,7 @@ metadata:
   namespace: food-ordering
 data:
   alert.yaml: "apiVersion: 1\ngroups:\n- orgId: 1\n  name: Food latency\n  folder:\
-    \ Food Ordering\n  interval: 15s\n  rules:\n  - uid: food-p95-latency\n    title:\
+    \ Food Ordering\n  interval: 30s\n  rules:\n  - uid: food-p95-latency\n    title:\
     \ Food API p95 latency above 1 second\n    condition: C\n    data:\n    - refId:\
     \ A\n      relativeTimeRange:\n        from: 300\n        to: 0\n      datasourceUid:\
     \ food-prometheus\n      model:\n        refId: A\n        expr: (histogram_quantile(0.95,\
@@ -233,6 +233,18 @@ spec:
           limits:
             cpu: '1'
             memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          periodSeconds: 5
+          failureThreshold: 6
+        startupProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          periodSeconds: 5
+          failureThreshold: 60
       volumes:
       - name: grafana-datasource
         configMap:
