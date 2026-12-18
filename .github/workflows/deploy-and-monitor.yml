@@ -53,6 +53,8 @@ jobs:
         run: |
           mkdir -p evidence
           kubectl -n food-ordering get pods,svc,pvc -o wide > evidence/kubernetes-final.txt 2>&1 || true
+          kubectl -n food-ordering logs deployment/grafana --tail=200 > evidence/grafana-logs.txt 2>&1 || true
+          kubectl -n food-ordering logs deployment/grafana --previous --tail=200 > evidence/grafana-previous.txt 2>&1 || true
           kubectl -n food-ordering get events --sort-by=.lastTimestamp > evidence/events.txt 2>&1 || true
       - uses: actions/upload-artifact@v4
         if: always()
@@ -60,3 +62,4 @@ jobs:
           name: food-ordering-evidence
           path: evidence/
           if-no-files-found: warn
+
